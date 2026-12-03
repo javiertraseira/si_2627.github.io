@@ -257,7 +257,6 @@ Es un proceso que se hace de fábrica en los dispositivos nuevos. Habitualmente,
 Al formatear una unidad que ya contiene archivos, se pierde el acceso normal a la información anterior. En determinadas circunstancias, los datos pueden recuperarse mediante herramientas especializadas.
 
 
-
 ⚠️ Para asegurarse que esta información no pueda recuperarse por ningún método, se debe aplicar un borrado seguro o un formateo a bajo nivel repetido varias veces.
 
 
@@ -568,3 +567,49 @@ Por tanto, el cifrado es especialmente útil para proteger la información almac
 
 En casos de delitos informáticos, si un dispositivo se quiere utilizar como prueba, está apagado o bloqueado, y utiliza un sistema de cifrado robusto, los investigadores pueden encontrar dificultades para acceder a su contenido, incluso utilizando herramientas especializadas de informática forense.
 
+## Almacenamiento en red local
+
+```note
+El **almacenamiento en red local** busca habilitar uno o múltiples discos duros en una red de forma que los datos que allí se almacenen permanezcan accesibles a todos los dispositivos autorizados que quieran utilizarlos.
+```
+
+Veremos los siguientes tipos de almacenamiento en red local:
+
+-  **NAS** (Network Attached Storage)
+-  **SAN** (Storage Area Network)
+
+### NAS
+
+En redes locales se suele utilizar como un tipo de almacenamiento el sistema **NAS**, de las siglas en inglés de *Network Attached Storage* o almacenamiento conectado en red, suele ser el elegido por las pequeñas empresas y por los usuarios para centralizar sus archivos y copias de seguridad.
+
+Los sistemas de almacenamiento NAS se conectan directamente al router o punto de acceso de la red y cuentan con entidad propia dentro de ella.
+
+Su configuración y gestión se realiza a través del protocolo TCP/IP por lo que es posible acceder a los datos que contiene desde cualquier lugar y desde cualquier navegador de internet.
+
+Usado sobre todo para hogares y pequeñas y medianas empresas.
+
+![esquema NAS](media/1d730f43094a578fda8444268a8d5668.jpeg)
+
+![esquema NAS](media/b56101107cf9e90cb672e9e814e4426e.jpeg)
+
+### SAN
+
+El sistema de almacenamiento en red tipo **SAN** o *Storage Area Network*, es el sistema de almacenamiento en red más complejo. Es el más utilizado entre las grandes empresas y menos entre particulares.
+
+Este tipo de almacenamiento consiste en conectar una serie de **discos duros** a una controladora que suma sus capacidades formando un espacio de almacenamiento global. Después, este sistema se conecta a uno o varios **servidores** que se encarga de gestionar los datos que se almacenan en el espacio común a través de **switches**.
+
+Se pueden configurar centros de datos que virtualmente forman una sola unidad, en distintas localizaciones geográficas, por lo que se reduce el riesgo de pérdida de datos por incendios o desastres naturales. Esto lo convierte en el sistema de almacenamiento ideal para los servicios que ofrecen **almacenamiento en la nube** que estudiaremos más adelante.
+
+![esquema SAN](media/f2cff391d12580b8756dcb0966cb5f8d.jpeg)
+
+### Comparativa entre NAS y SAN
+
+|                      | **NAS**                      | **SAN**                    |
+|----------------------|------------------------------|----------------------------|
+| Tipo de datos        | Archivos compartidos         | Datos a nivel de bloque    |
+| Cableado utilizado   | LAN                          | Fibra                      |
+| Clientes principales | Usuarios finales             | Servidores de aplicaciones |
+| Acceso a disco       | A través del dispositivo NAS | Acceso directo             |
+| Uso                  | Hogares y pymes              | Grandes empresas           |
+
+![esquema comparativa NAS y SAN](media/7422676a81d0667a44bc7bcaa0210332.png)
