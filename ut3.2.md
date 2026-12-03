@@ -12,8 +12,8 @@ La información se guarda en **unidades de almacenamiento** y se representa en f
 
 Para comprender dónde se guardan los archivos, debemos distinguir el dispositivo físico de su organización lógica.
 
-
 ![](media/50429d63a614e72a31bbaecfff2ae094.png)
+
 
 ```note
 Una **unidad física** es un dispositivo de almacenamiento de datos o pieza de hardware independiente.
@@ -44,6 +44,19 @@ Listado en un supuesto equipo:
 - **C**\| (*sda*): Disco SSD 1
 - **D**\| (*sdb*): Disco duro 1
 - **E**\| (*sdc*): Disco duro 2
+
+### Nomenclaturas unidades lógicas linux
+
+
+| Prefijo en Linux | Tipo de dispositivo | Uso habitual |
+|---|---|---|
+| `sda`, `sdb`, `sdc`, `sda1`, `sdb3`… | Discos SATA, SCSI o USB | Cada letra identifica un disco; los números, sus particiones. Es la nomenclatura estándar en la mayoría de sistemas modernos. |
+| `hda`, `hdb`, `hda1`… | Discos IDE (obsoletos) | Usado en equipos antiguos con controladoras IDE. Se mantiene por compatibilidad histórica. |
+| `nvme0n1`, `nvme0n1p1` | Unidades NVMe | Discos muy rápidos conectados por PCIe. La nomenclatura incluye controlador (0), namespace (n1) y partición (p1). |
+| `vda`, `vdb`, `vda1`… | Discos virtuales Virtio (KVM/QEMU/Proxmox) | Discos paravirtualizados usados en máquinas virtuales. Ofrecen mejor rendimiento que los dispositivos de almacenamiento emulados. |
+| `loop0`, `loop1`, `loop0p1` | Dispositivos loopback | Permiten tratar un archivo como si fuera un disco. Común en imágenes ISO y sistemas de archivos montados desde imágenes. |
+| `md0`, `md1` | Discos RAID por software (mdadm) | Representan arrays RAID creados con `mdadm`, como RAID 1, 5 o 10. |
+| `dm-0`, `dm-1` | Volúmenes gestionados por device-mapper | Se generan dinámicamente para LVM, cifrado LUKS o sistemas multipath. Suelen tener nombres descriptivos accesibles mediante `/dev/mapper/`. |
 
 
 ## Ficheros
@@ -611,5 +624,6 @@ Se pueden configurar centros de datos que virtualmente forman una sola unidad, e
 | Clientes principales | Usuarios finales             | Servidores de aplicaciones |
 | Acceso a disco       | A través del dispositivo NAS | Acceso directo             |
 | Uso                  | Hogares y pymes              | Grandes empresas           |
+
 
 ![esquema comparativa NAS y SAN](media/7422676a81d0667a44bc7bcaa0210332.png)
