@@ -70,7 +70,7 @@ La forma de almacenar información de forma estructurada en las diferentes unida
     
     En sistemas Linux también existen los denominados **ficheros de dispositivo,** debido a que en ese sistema existen dispositivos cuya *E/S* se realiza como si fuesen ficheros y por lo tanto se les asocia ficheros especiales para simplificar y hacer más transparente el intercambio de información con dichos dispositivos.
 
-### Características (metadatos
+### Características metadatos
 
 Además de su contenido, el sistema de archivos guarda información que permite organizar y proteger cada archivo.
 
@@ -129,7 +129,7 @@ La **estructura física** de un disco duro tiente: platos, caras, cabezas, pista
 - **Pistas**: zonas circulares concéntricas en las que se organiza cada superficie.
 - **Sectores**: divisiones de almacenamiento dentro de las pistas.
 
-<img src="media\cara_pistas_sectores.png" style="zoom: 67%;" />  <img src=" \media\estructura_hdd.jpg" style="zoom:50%;" />
+<img src="media\cara_pistas_sectores.png" style="zoom: 67%;" />  <img src="media\estructura_hdd.jpg" style="zoom:50%;" />
 
 El dispositivo y el sistema de archivos organizan el espacio en niveles diferentes.
 
