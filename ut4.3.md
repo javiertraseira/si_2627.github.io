@@ -150,3 +150,146 @@ Durante el proceso de instalación hay que **documentar** los pasos que se van r
 ![](media/a04d28a3ab03885be38d7c08b37df042.png)
 
 Durante el proceso de instalación de los SO indicados por el profesor haremos uso de una **ficha modelo de datos de instalación** que rellenaremos adecuadamente.
+
+
+## Proceso de araranque
+
+![](media/boot_process.png)
+
+### Suministro de corriente
+
+Al pulsar el botón de encendido, los circuitos de control del equipo activan su alimentación principal. La **fuente de alimentación** y los reguladores proporcionan las tensiones necesarias para la placa base, el procesador, la memoria y los demás componentes internos.
+
+Cuando la alimentación se estabiliza y se cumplen las condiciones de inicio, la CPU sale del estado de reinicio y comienza a ejecutar las primeras instrucciones del firmware BIOS o UEFI.
+
+En los portátiles, la energía puede proceder del adaptador de corriente o de la batería.
+
+
+![](media/11931d80e1c4917c9728e45d73266e3f.jpeg)
+![](media/0b165176f45a120b82551a5b19a51d6b.png)
+![](media/9dc9fbeb385952d9aff066578516b328.png)
+
+### Ejecución del firmware (BIOS/UEFI)
+
+Cuando se cumplen las condiciones de inicio, la CPU comienza a ejecutar el firmware de la placa base, almacenado normalmente en memoria flash.
+
+El firmware dirige las primeras operaciones del arranque:
+
+1.  Inicializa y comprueba el **hardware esencial**, mediante las comprobaciones del **POST**.
+2.  Consulta la **configuración de arranque** o atiende la selección realizada por el usuario.
+3. Localiza e inicia el software de arranque:
+    - En el arranque clásico *BIOS/MBR*, ejecuta el código inicial del disco seleccionado.
+    - En modo *UEFI*, inicia una aplicación EFI, normalmente almacenada en la partición ESP.
+4.  La cadena de arranque continúa hasta que el cargador prepara el **kernel** en memoria y le entrega el control al SO.
+
+> El proceso completo de arranque es lo que comúnmente se conoce como arranque en frio.  Si se lleva a cabo obviando pasos (como al reiniciar mediante Ctrl+Alt+Supr en ciertos SO) se realiza un arranque en caliente, que partirá desde el punto 3 anterior.
+
+### Chequeo POST
+
+El **POST** (*Power On Self Test*) es el conjunto de comprobaciones iniciales que realiza el firmware BIOS/UEFI para detectar problemas básicos que puedan impedir el arranque.
+
+Durante la inicialización se realizan operaciones como:
+- Detectar e inicializar la memoria RAM.
+- Inicializar el sistema gráfico, cuando corresponda.
+- Detectar y comprobar otros componentes esenciales.
+
+Las comprobaciones concretas dependen del equipo y de su configuración. El POST no sustituye a un diagnóstico completo del hardware.
+
+⚠️ Durante este proceso puede aparecer información técnica, el logotipo del fabricante o ningún mensaje visible.
+
+Si se detecta un problema, el equipo puede comunicarlo mediante mensajes, pitidos, indicadores luminosos o códigos de diagnóstico. Tras completar las comprobaciones necesarias, el firmware continúa con la selección de la opción de arranque.
+
+![](media/e22b21a76ec57cd30e60d26685939941.png)
+
+Si el equipo detecta un problema durante las comprobaciones iniciales, puede comunicarlo de diferentes formas:
+
+| Tipo de aviso | Información que debemos registrar |
+|---|---|
+| Pitidos | Número, duración, pausas y repetición del patrón. |
+| Indicadores luminosos | Color, secuencia de parpadeos o indicador que permanece encendido. |
+| Códigos de diagnóstico | Código mostrado en el indicador de la placa o del equipo. |
+| Mensajes en pantalla | Texto completo del aviso o error. |
+
+Los códigos **no son universales**: su significado depende del fabricante, del modelo y del firmware. Para interpretarlos:
+- Identificar el modelo exacto del equipo o de la placa base.
+- Registrar el aviso observado.
+- Consultar su significado y las comprobaciones recomendadas en el manual adecuado.
+
+
+### Selección de la opción de arranque
+
+El firmware selecciona una opción de arranque siguiendo el orden establecido en su configuración. El **software de arranque** puede encontrarse en un disco interno, una memoria USB, un medio óptico o un servidor de red.
+
+Podemos elegir cómo arrancar de dos formas:
+- **Configuración BIOS/UEFI**: permite cambiar el orden de arranque que se utilizará en los siguientes inicios.
+- **Menú de arranque**: permite seleccionar una opción para ese inicio, normalmente sin modificar el orden guardado.
+
+ℹ️ La tecla de acceso depende del fabricante y del modelo.
+
+![](media/fffdf353f1fd98b2f1e7f4a4dd00ce20.jpeg)
+
+### Gestor y cargador de arranque (Boot Manager)
+
+El **gestor de arranque (Boot Manager)** selecciona la opción que se iniciará. Puede utilizar una entrada predeterminada o mostrar un menú para que el usuario elija.
+
+Según su configuración, ese menú puede ofrecer:
+- Diferentes sistemas operativos.
+- Distintas versiones de un kernel.
+- Herramientas o entornos de recuperación.
+
+El **cargador de arranque (Boot Loader)** prepara en memoria el kernel y los componentes necesarios para iniciarlo. Después entrega el control al kernel.
+
+![](media/f2b7ce3a2a8194e4c4bc919f9d1f166b.png)
+![](media/b1143efecda4319d9589635e85a5722e.jpeg)
+![](media/9e18777110bea4b6dadc61ebad9ed83c.jpeg)
+
+Existen múltiples programas Boot Manager dependiendo del SO que hayamos instalado en la unidad:
+
+| Entorno | Componentes habituales | Función |
+|---|---|---|
+| **Linux con BIOS o UEFI** | *GRUB 2* | Selecciona una entrada y puede cargar el kernel de Linux. |
+| **Windows con BIOS** | *BOOTMGR → winload.exe* | El gestor inicia el cargador de Windows. |
+| **Windows con UEFI** | *bootmgfw.efi → winload.efi* | El gestor inicia el cargador de Windows. |
+| **macOS en Mac con Intel** | *boot.efi* | Cargador que continúa el arranque de macOS. |
+
+➡️ Un gestor puede iniciar otro gestor o cargador. Por ejemplo, GRUB puede ofrecer una entrada para Windows y transferir el control a Windows Boot Manager.
+
+**Esquemas de particionado: MBR y GPT**
+
+El formato de la tabla de particiones es fundamental en un sistema. Las tablas MBR limitan el tamaño máximo de cada unidad a 2TB y a 4 particiones primarias.
+
+En los ordenadores que utilizan UEFI (actualmente todos) aparte del **MBR** también se puede cargar el nuevo sistema de tablas de partición llamado **GPT** *(Guid Partition Table).*
+
+💡 En la actualidad las tablas **MBR** han sido sustituidas por el nuevo sistema **GPT**.
+
+La fiabilidad de los discos con tablas **GPT** es mucho mayor que la de **MBR**. En MBR la tabla de particiones se almacena solo en los primeros sectores del disco, pudiendo tener problemas en caso de que se borre, corrompa o sobrescriba.
+
+En cambio, GPT crea varias copias redundantes a lo largo del disco de manera que, en caso de fallo, problema o error, la tabla de particiones se recupera automáticamente desde cualquiera de dichas copias.
+
+-   Si se utiliza un sistema **BIOS** y una unidad con tablas **MBR** se intentará cargar el **Boot Manager** desde ahí:
+
+![](media/1035a69088bc3f7571a54bce70c1a189.png)
+
+-   Si se utiliza un sistema **UEFI** se leerá un archivo de cargador de arranque que se encuentra en una partición especial llamada **ESP.** Este sistema es compatible con el sustituto de MBR, las tablas **GPT**
+
+![](media/af3d29979ff5ac46aa57542340bff575.png)
+
+![](media/5cbcfa6142affb48f0466f8e8743c3f7.png)
+
+![](media/7bc9841b3b6f99048a9df0805e5a058b.png)
+
+Desde el administrador de particiones del SO se verá asi:
+
+![](media/18ce2a4c4835e8a27422f9146c58686a.png)
+
+![](media/ecfa6d0551a82905855e33657923cd92.png)
+
+### Inicialización del sistema operativo
+
+Una vez recibido el control, el kernel comienza a inicializar el sistema preparando sus subsistemas, como la gestión de memoria y de procesos e inicializando controladores y dispositivos necesarios para continuar.
+
+
+![](media/ad369d7f009f37293943cf8c3c96577d.jpeg)
+![](media/952ead77cdb0f68300b6a683ca1538be.png)
+![](media/2b766a181b1fe95a070eaf3a83b955f4.jpeg)
+![](media/d14e8c13906095f7224bc094d7a611b4.jpeg)
