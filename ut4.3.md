@@ -11,39 +11,45 @@
 -  **Local**. La instalación se realiza en el mismo ordenador.
 -  **Red**. La instalación se realiza desde otro ordenador o servidor a través de la red.
 
-### Según el tipo
+### Según el objetivo de la instalación
 
--  **Instalación normal**. Durante el proceso de instalación se responde a una serie de preguntas relacionadas con la configuración del ordenador y los usuarios. Una instalación normal se realiza cuando:
+-  **Instalación limpia**. Durante el proceso de instalación se responde a una serie de preguntas relacionadas con la configuración del ordenador y los usuarios. Una instalación normal se realiza cuando:
     -   No había ningún SO previo en el ordenador, dispositivo o máquina virtual.
     -   Se instala un SO y se borra todo el anterior.
     -   Se instala un SO junto con otro que ya está instalado previamente en el ordenador y se escoge el SO para arrancar; esto se conoce como sistema de **arranque dual**.
--   **Actualización.** Proceso mediante el cual pasamos de una versión de un SO a otra más actual, añadiendo características, manteniendo los datos y los programas que estaban instalados en el ordenador, aunque eso no siempre será posible.
+-  **Reinstalación**. Volver a instalar un SO para solucionar problemas o restablecer su funcionamiento. Según el método, puede conservar determinados datos.
+-   **Actualización.**(upgrade). Proceso mediante el cual pasamos de una versión de un SO a otra más actual, añadiendo características, manteniendo los datos y los programas que estaban instalados en el ordenador, aunque eso no siempre será posible.
 -   **Downgrade**. Consiste en instalar o volver a una versión anterior de un SO. Esta operación se hace, por ejemplo, para que se puedan ejecutar determinadas aplicaciones que en versiones más actuales de un SO no funcionan correctamente.
--   **Migración**. Proceso mediante el cual pasamos de un SO a otro tratando de conservar datos existentes (pueden ser sistemas operativos de la misma familia o no). La única forma de conservar los datos es hacer una copia de seguridad de estos en un dispositivo de almacenaje como una partición aislada, un disco, una memoria USB, etc.
+-   **Migración**. Proceso mediante el cual pasamos de un SO a otro tratando de conservar datos existentes (pueden ser sistemas operativos de la misma familia o no). La migración puede realizarse mediante herramientas específicas, dispositivos de almacenamiento externos, transferencias por red o servicios de almacenamiento en la nube.
 
-### Según el entorno
+### Según el entorno de ejecución
 
--   **Virtual**. El SO se instala en un entorno virtual o en contenedor. La ventaja de virtualizar es que se pueden utilizar dos o más SO de forma simultánea sin necesidad de reiniciar el equipo.
+-   **Instalación virtualizada**. El SO se instala en un entorno virtual o en contenedor. La ventaja de virtualizar es que se pueden utilizar dos o más SO de forma simultánea sin necesidad de reiniciar el equipo.
 Conlleva muchas ventajas de mantenimiento, almacenamiento y portabilidad, pero un rendimiento inferior como sabemos.
 
--   **Real (no virtual)**. El sistema operativo se instala en una máquina real propia, con todos los recursos a su disposición.
+-   **Instalación física (no virtual).**. El sistema operativo se instala en una máquina real propia, con todos los recursos a su disposición.
 
-### Según la atención
+### Según el método de instalación 
 
--   **Atendida**. Es necesario estar frente al equipo respondiendo preguntas para configurar la instalación.
--   **Desatendida**. No es necesario estar delante del ordenar respondiendo a preguntas, se utiliza un archivo de respuesta que contiene la información que necesita el SO para instalarse correctamente de forma **automatizada**.
+-   **Atendida**: Es necesario estar frente al equipo respondiendo preguntas para configurar la instalación.
+-   **Semiautomatizada**: Parte de la configuración está predefinida, pero requiere determinadas intervenciones del técnico.
+-   **Desatendida**: No es necesario estar delante del ordenar respondiendo a preguntas, se utiliza un archivo de respuesta que contiene la información que necesita el SO para instalarse correctamente de forma **automatizada**.
 
-### Según el modo
+### Según el método de instalación 
 
--   **Mediante ficheros**. El sistema operativo usa ficheros para funcionar, al instalarlo lo que hacemos es copiar esos ficheros en el disco duro del ordenador en una carpeta del árbol de directorios dedicada a ello.
+-  **Mediante instalador**. Un programa de instalación prepara el almacenamiento, instala los componentes del SO y configura el equipo. 
 
--   **Mediante un fichero de imagen**. Una imagen es un fichero o dispositivo de almacenamiento que contiene la estructura y toda la información de un disco duro, partición, o CD/DVD, etc. Las imágenes se utilizan para crear copias exactas de discos o particiones, lo que se denomina **clonación**.
+-  **Mediante despliegue de imágenes**. Se aplica una imagen de un sistema previamente preparado sobre el almacenamiento del equipo de destino.
 
-### Según la forma
+-  **Mediante clonación** Se reproduce el contenido de un disco o partición sobre otro almacenamiento, directamente o mediante una imagen intermedia.
 
--   **Mediante dispositivos físicos**. Tales como USB, DVD, Discos duros..
--   **Mediante carpetas compartidas**. Este forma de instalación es típica de una red, un ordenador que ya tiene un SO previamente cargado y que comparte un recurso en red.
--   **Mediante PXE** (*Prebot eXecution Enviroment*). Este entorno se basa en la comunicación cliente-servidor a través también de una red. El cliente se descarga el programa de instalación del servidor que a su vez proporciona los ficheros necesarios para proceder usando el protocolo de transferencia *TFTP*.
+
+### Según el medio de instalación
+
+- **Mediante dispositivos físicos**. Tales como USB, DVD, Discos duros..
+- **Mediante carpetas compartidas**. Este forma de instalación es típica de una red, un ordenador que ya tiene un SO previamente cargado y que comparte un recurso en red.
+- **Mediante PXE** (*Prebot eXecution Enviroment*). Este entorno se basa en la comunicación cliente-servidor a través también de una red. El cliente se descarga el programa de instalación del servidor que a su vez proporciona los ficheros necesarios para proceder usando el protocolo de transferencia *TFTP*.
+- **Partición de recuperación**. Permite reinstalar o restaurar el SO desde recursos almacenados en el propio equipo.
 
 ## Pasos de la instalación
 
@@ -123,13 +129,23 @@ Una vez finalizada la ejecución de la instalación normal se hace necesario una
 
 En sistemas **Windows**:
 
--   Archivo NTLDR (*NT Loader, para sistemas anteriores a Vista o Server 2008*). Fichero *boot.ini*, que contiene distintas opciones de arranque. En desuso.
 -   **BOOTMGR** (BCD: *Boot Configuration Data*, datos de configuración de arranque). Desde la versión Windows Vista y Server 2008.
 
 En sistemas **Linux**:
 
--   LILO (Llnux LOader, cargador de Linux). Sistema en desuso.
 -   **GRUB** (GRand Unified Bootloader, Gran gestor de arranque unificado). Es el gestor que actualmente viene por defecto en la mayoría de distribuciones Linux.
+
+**Red:**
+
+Generalmente el equipo formará parte de una red con lo que será necesario configurarlo como cliente o como servidor; para ello será necesario agregarlo a un grupo de trabajo o a un Dominio.
+
+**Configuración de actualizaciones de seguridad:**
+
+Si durante la instalación no hemos procedido aplicar las actualizaciones de seguridad (lo cual no es recomendable) ahora será el momento de hacerlo o actualizar la base de datos de aplicaciones de paquetería en Linux.
+
+**Drivers:**
+
+Cabe la posibilidad de que al instalarse el SO no se instalen los drivers más recientes o para todos los dispositivos disponibles. En caso de utilizarse máquinas virtuales necesitarán drivers especiales.
 
 ### Documentación
 
@@ -148,8 +164,6 @@ Durante el proceso de instalación hay que **documentar** los pasos que se van r
 -   **Incidencias** que surjan durante la instalación.
 
 ![](media/a04d28a3ab03885be38d7c08b37df042.png)
-
-Durante el proceso de instalación de los SO indicados por el profesor haremos uso de una **ficha modelo de datos de instalación** que rellenaremos adecuadamente.
 
 
 ## Proceso de araranque
